@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito - SportRyder Lencería</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color:#121212;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="/img/logo.png" alt="SportRyder Lencería" height="48">
+        <span class="fw-bold fs-4" style="color:#E91E63;letter-spacing:1px;">SportRyder</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border:2px solid #E91E63; border-radius:8px;">
+        <span class="navbar-toggler-icon" style="filter: invert(100%); width:30px; height:30px;"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="/catalogo">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/carrito">Carrito</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido del Carrito -->
+  <div class="container mt-5">
+    <h2 class="fw-bold" style="color:#E91E63;">Tu Carrito</h2>
+
+    <!-- Carrito vacío -->
+    <div th:if="${#lists.isEmpty(carrito)}" class="alert alert-info mt-3 shadow-sm">
+      Tu carrito está vacío.
+    </div>
+
+    <!-- Mensaje de stock general (de backend) -->
+    <div th:if="${session.mensajeStock != null}" class="alert alert-warning mt-3 shadow-sm" th:text="${session.mensajeStock}"></div>
+
+    <!-- Mensajes de error de stock por producto -->
+    <div th:if="${erroresStock != null and !#lists.isEmpty(erroresStock)}" class="alert alert-danger mt-3 shadow-sm">
+      <ul class="mb-0">
+        <li th:each="err : ${erroresStock}" th:text="${err}"></li>
+      </ul>
+      <span class="fw-bold">Corrige estos productos antes de finalizar la compra.</span>
+    </div>
+
+    <!-- Carrito con productos -->
+    <div th:if="${!#lists.isEmpty(carrito)}" class="table-responsive mt-3">
+      <table class="table table-bordered">
+        <thead class="table-dark">
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Precio Unitario</th>
+                  <th>Subtotal</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="item : ${carrito}">
+                  <td th:text="${item.producto != null ? item.producto.nombre : 'Producto eliminado'}"></td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <a th:if="${item.producto != null}" th:href="@{/carrito/disminuir/{id}(id=${item.producto.id})}"
+                         class="btn btn-outline-secondary btn-sm me-2">-</a>
+                      <span th:text="${item.cantidad != null ? item.cantidad : 0}"></span>
+                      <a th:if="${item.producto != null}" th:href="@{/carrito/aumentar/{id}(id=${item.producto.id})}"
+                         class="btn btn-outline-secondary btn-sm ms-2"
+                         th:attr="disabled=${item.cantidad != null and item.producto != null and item.cantidad >= item.producto.stock}">+</a>
+                    </div>
+                    <div th:if="${item.producto != null and item.cantidad != null and item.cantidad >= item.producto.stock}" class="text-danger small mt-1">
+                      No hay más stock disponible para este producto.
+                    </div>
+                  </td>
+                  <td th:text="${item.producto != null ? #numbers.formatCurrency(item.producto.precio) : '-'}"></td>
+                  <td th:text="${item.producto != null and item.cantidad != null ? #numbers.formatCurrency(item.cantidad * item.producto.precio) : '-'}"></td>
+                  <td>
+                    <a th:if="${item.producto != null}" th:href="@{/carrito/eliminar/{id}(id=${item.producto.id})}" class="btn btn-danger btn-sm">Eliminar</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="row mt-4">
+              <div class="col-md-6 mb-2">
+                <div class="alert alert-secondary">
+                  <strong>Total de productos:</strong> <span th:text="${carritoCantidad}"></span>
+                </div>
+              </div>
+              <div class="col-md-6 mb-2 text-end">
+                <div class="alert alert-info">
+                  <strong>Total a pagar:</strong> <span th:text="${#numbers.formatCurrency(totalCarrito)}"></span>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <a href="/catalogo" class="btn btn-outline-secondary">Seguir comprando</a>
+              <a href="/checkout" class="btn px-4 py-2"
+                 style="background-color:#E91E63; color:white; font-weight:600;"
+                 th:attr="disabled=${hayErrorStock}">
+                Finalizar compra
+              </a>
+            </div>
+        </div>
+    </div>
+  </div>
+</body>
+</html>

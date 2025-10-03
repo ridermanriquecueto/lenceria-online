@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:replace="admin/admin-layout :: head(~{::title})">
+        <title>Detalle del Pedido #<span th:text="${pedido.id}"></span></title>
+    </div>
+</head>
+<body>
+    <div th:replace="admin/admin-layout :: navbar"></div>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">Detalle del Pedido #<span th:text="${pedido.id}"></span></h2>
+            <span th:classappend="'badge rounded-pill fs-5 ' +
+                (${pedido.estado} == 'PENDIENTE' ? 'bg-warning text-dark' :
+                 ${pedido.estado} == 'ENVIADO' ? 'bg-info text-dark' :
+                 ${pedido.estado} == 'ENTREGADO' ? 'bg-success' :
+                 'bg-secondary')"
+                th:text="${pedido.estado}">Estado</span>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card shadow p-3 mb-4">
+                    <h5>Datos del Cliente</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Nombre:</strong> <span th:text="${pedido.nombreCliente}"></span></li>
+                        <li><strong>Email:</strong> <span th:text="${pedido.email}"></span></li>
+                        <li><strong>Dirección:</strong> <span th:text="${pedido.direccion}"></span></li>
+                        <li><strong>Fecha:</strong> <span th:text="${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow p-3 mb-4">
+                    <h5>Resumen de Compra</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Total:</strong> <span th:text="${#numbers.formatCurrency(pedido.total)}"></span></li>
+                        <li><strong>Productos:</strong> <span th:text="${pedido.detalles.size()}"></span> unidades distintas</li>
+                        <li><strong>Método de Pago:</strong> <span th:text="${pedido.metodoPago}"></span></li>
+                    </ul>
+                    <form th:action="@{'/admin/pedidos/' + ${pedido.id} + '/cambiar-estado'}" method="post" class="d-flex align-items-center gap-2 mt-2">
+                        <select class="form-select" name="estado">
+                            <option th:selected="${pedido.estado == 'PENDIENTE'}" value="PENDIENTE">PENDIENTE</option>
+                            <option th:selected="${pedido.estado == 'ENVIADO'}" value="ENVIADO">ENVIADO</option>
+                            <option th:selected="${pedido.estado == 'ENTREGADO'}" value="ENTREGADO">ENTREGADO</option>
+                            <option th:selected="${pedido.estado == 'CANCELADO'}" value="CANCELADO">CANCELADO</option>
+                        </select>
+                        <button type="submit" class="btn btn-success">Actualizar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="mt-4">Productos en el Pedido</h3>
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unitario</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="detalle : ${pedido.detalles}">
+                    <td th:text="${detalle.producto.nombre}"></td>
+                    <td th:text="${detalle.cantidad}"></td>
+                    <td th:text="${#numbers.formatCurrency(detalle.producto.precio)}"></td>
+                    <td th:text="${#numbers.formatCurrency(detalle.subtotal)}"></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="text-end"><strong>Total Pedido:</strong></td>
+                    <td><strong>$<span th:text="${#numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}"></span></strong></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="mt-4">
+            <a th:href="@{/admin/pedidos}" class="btn btn-secondary">← Volver a Pedidos</a>
+        </div>
+
+    </div>
+</body>
+</html>

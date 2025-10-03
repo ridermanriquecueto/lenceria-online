@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${producto.id != null} ? 'Editar Producto' : 'Nuevo Producto'"></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h2 class="mb-4 text-center fw-bold" style="color:#E91E63;" th:text="${producto.id != null} ? 'Editar Producto' : 'Nuevo Producto'"></h2>
+                <form th:action="@{/admin/productos/guardar}" th:object="${producto}" method="post" novalidate>
+                    <input type="hidden" th:field="*{id}" />
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" th:field="*{nombre}" class="form-control" required maxlength="60" />
+                        <div class="invalid-feedback">Ingrese el nombre del producto.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <textarea th:field="*{descripcion}" class="form-control" required maxlength="255"></textarea>
+                        <div class="invalid-feedback">Ingrese una descripción.</div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Precio</label>
+                            <input type="number" step="0.01" th:field="*{precio}" class="form-control" required min="0" />
+                            <div class="invalid-feedback">Ingrese un precio válido.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Stock</label>
+                            <input type="number" th:field="*{stock}" class="form-control" required min="0" />
+                            <div class="invalid-feedback">Ingrese el stock disponible.</div>
+                        </div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" th:field="*{destacado}" id="destacado">
+                                <label class="form-check-label" for="destacado">Producto destacado</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" th:field="*{oferta}" id="oferta">
+                                <label class="form-check-label" for="oferta">Producto en oferta</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Imagen (URL o nombre de archivo)</label>
+                        <input type="text" th:field="*{imagen}" class="form-control" maxlength="120" />
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="submit" class="btn px-4" style="background-color:#E91E63;color:#fff;">Guardar</button>
+                        <a th:href="@{/admin/productos}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Validación visual Bootstrap 5
+    (() => {
+      'use strict';
+      const forms = document.querySelectorAll('form');
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+</script>
+</body>
+</html>

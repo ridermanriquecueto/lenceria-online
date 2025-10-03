@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Gracias por tu compra! - SportRyder Lencería</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color:#121212;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="/img/logo.png" alt="SportRyder Lencería" height="48">
+        <span class="fw-bold fs-4" style="color:#E91E63;letter-spacing:1px;">SportRyder</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border:2px solid #E91E63; border-radius:8px;">
+        <span class="navbar-toggler-icon" style="filter: invert(100%); width:30px; height:30px;"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="/catalogo">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Mensaje de confirmación y comprobante -->
+  <div class="container mt-5 mb-5">
+    <div class="text-center">
+      <h2 class="mb-3 fw-bold" style="color:#E91E63;">¡Gracias por tu compra!</h2>
+      <p class="lead">Tu pedido fue recibido y está siendo procesado.<br>En breve recibirás un correo con los detalles.</p>
+      <div class="alert alert-success mt-4 shadow-sm" role="alert" style="font-size:1.15em;">
+        <strong>¡Te damos la bienvenida a la comunidad SportRyder!</strong><br>
+        Elegiste calidad, diseño y comodidad.<br>
+        <span style="color:#E91E63;font-weight:600;">¡Disfrutá tu compra y sentite increíble todos los días!</span>
+      </div>
+
+      <!-- Comprobante visual del pedido -->
+      <div th:if="${mensajeError != null}" class="alert alert-danger mt-5 mx-auto" style="max-width:600px;">
+        <span th:text="${mensajeError}"></span>
+      </div>
+      <div th:if="${pedido != null}" class="mt-5 mx-auto" style="max-width:600px;">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-white border-bottom-0">
+            <h4 class="mb-0" style="color:#E91E63;">Comprobante de Pedido</h4>
+          </div>
+          <div class="card-body">
+            <p><strong>N° de Pedido:</strong> <span th:text="${pedido.id != null ? pedido.id : '-'}"></span></p>
+            <p><strong>Cliente:</strong> <span th:text="${pedido.nombreCliente != null ? pedido.nombreCliente : '-'}"></span></p>
+            <p><strong>Dirección:</strong> <span th:text="${pedido.direccion != null ? pedido.direccion : '-'}"></span></p>
+            <p><strong>Teléfono:</strong> <span th:text="${pedido.telefono != null ? pedido.telefono : '-'}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${pedido.email != null ? pedido.email : '-'}"></span></p>
+            <p><strong>Método de pago:</strong> <span th:text="${pedido.metodoPago != null ? pedido.metodoPago : '-'}"></span></p>
+            <p><strong>Estado del Pedido:</strong> <span th:text="${pedido.estado != null ? pedido.estado : '-'}"></span></p>
+            <table class="table table-bordered mt-3">
+              <thead class="table-light">
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="detalle : ${pedido.detalles != null ? pedido.detalles : {}}">
+                  <td th:text="${detalle.producto != null ? detalle.producto.nombre : '-'}"></td>
+                  <td th:text="${detalle.cantidad != null ? detalle.cantidad : '-'}"></td>
+                  <td th:text="${detalle.subtotal != null ? #numbers.formatCurrency(detalle.subtotal) : '-'}"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="d-flex justify-content-end">
+              <span class="fw-bold fs-5">Total: <span th:text="${pedido.total != null ? #numbers.formatCurrency(pedido.total) : '-'}"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="/catalogo" class="btn px-4 py-2 mt-4" style="background-color:#E91E63;color:#fff;font-weight:600;">Seguir comprando</a>
+      <a href="/" class="btn btn-outline-secondary mt-4 ms-2">Volver al inicio</a>
+    </div>
+  </div>
+
+  <footer class="mt-5 py-5 shadow-lg" style="background-color:#121212; color:#fff;">
+    <div class="container text-center">
+      <p style="font-size:0.9rem;">&copy; 2025 <span style="color:#E91E63;">SportRyder Lencería</span>. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

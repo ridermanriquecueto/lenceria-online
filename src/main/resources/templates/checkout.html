@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - SportRyder Lencería</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color:#121212;">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+        <img src="/img/logo.png" alt="SportRyder Lencería" height="48">
+        <span class="fw-bold fs-4" style="color:#E91E63;letter-spacing:1px;">SportRyder</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              style="border:2px solid #E91E63; border-radius:8px;">
+        <span class="navbar-toggler-icon" style="filter: invert(100%); width:30px; height:30px;"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="/catalogo">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contacto">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="/checkout">Checkout</a></li>
+          <li class="nav-item ms-3 position-relative">
+            <a class="nav-link" href="/carrito">
+              <img src="/img/car.png" alt="Carrito" style="width:32px;height:32px;">
+              <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" th:text="${carritoCantidad}">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Checkout -->
+  <div class="container mt-5 mb-5">
+  <h2 class="mb-4 fw-bold" style="color:#E91E63;">Finalizar Compra</h2>
+
+    <!-- Mensaje de error o éxito -->
+  <div th:if="${mensajeError != null}" class="alert alert-danger text-center border border-danger-subtle shadow-sm" th:text="${mensajeError}"></div>
+  <div th:if="${mensajeExito != null}" class="alert alert-success text-center border border-success-subtle shadow-sm" th:text="${mensajeExito}"></div>
+
+    <div class="row">
+      <!-- Resumen del carrito -->
+      <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h4 class="mb-3 fw-semibold" style="color:#E91E63;">Resumen del Pedido</h4>
+            <table class="table table-bordered checkout-table mb-2">
+              <thead class="table-dark">
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Precio</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="checkoutItems">
+                <tr th:each="detalle : ${detalles}">
+                  <td th:text="${detalle.producto.nombre}"></td>
+                  <td class="cantidad" th:text="${detalle.cantidad}"></td>
+                  <td class="precio" th:text="${#numbers.formatCurrency(detalle.producto.precio)}"></td>
+                  <td class="subtotal" th:text="${#numbers.formatCurrency(detalle.subtotal)}"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="fw-bold fs-5">Total:</span>
+              <span id="checkoutTotal" class="fs-4 fw-bold" style="color:#E91E63;" th:text="${#numbers.formatCurrency(total)}"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de datos -->
+      <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <h4 class="mb-3 fw-semibold" style="color:#E91E63;">Datos del Cliente</h4>
+            <form id="checkoutForm" th:action="@{/checkout}" method="post" novalidate>
+              <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre Completo</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" required maxlength="60">
+                <div class="invalid-feedback">Por favor ingrese su nombre completo.</div>
+              </div>
+              <div class="mb-3">
+                <label for="direccion" class="form-label">Dirección</label>
+                <input type="text" class="form-control" id="direccion" name="direccion" required maxlength="120">
+                <div class="invalid-feedback">Ingrese una dirección válida.</div>
+              </div>
+              <div class="mb-3">
+                <label for="telefono" class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" id="telefono" name="telefono" required pattern="[0-9\-\+\s]{8,20}">
+                <div class="invalid-feedback">Ingrese un teléfono válido.</div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required maxlength="80">
+                <div class="invalid-feedback">Ingrese un email válido.</div>
+              </div>
+              <div class="mb-3">
+                <label for="metodoPago" class="form-label">Método de Pago</label>
+                <select class="form-select" id="metodoPago" name="metodoPago" required>
+                  <option value="">Seleccione un método</option>
+                  <option value="efectivo">Efectivo</option>
+                  <option value="transferencia">Transferencia / NEO</option>
+                </select>
+                <div class="invalid-feedback">Seleccione un método de pago.</div>
+              </div>
+              <button type="submit" class="btn w-100 py-2 fs-5" style="background-color:#E91E63;color:#fff;">Confirmar Pedido</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-5 py-5 shadow-lg" style="background-color:#121212; color:#fff;">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 mb-4">
+          <img src="/img/logo.png" alt="SportRyder Lencería" height="44" class="mb-2">
+          <p class="fw-semibold" style="color:#E91E63;">SportRyder Lencería</p>
+          <p>Calidad y estilo en cada producto.</p>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Contacto</h5>
+          <p>📞 +54 9 11 1234 5678</p>
+          <p>📧 contacto@sportryder.com</p>
+          <p>🏠 Av. Ejemplo 123, Buenos Aires</p>
+          <p>WhatsApp: <a href="https://wa.me/5491112345678" target="_blank" style="color:#E91E63;font-weight:bold;">Chatear Ahora</a></p>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Enlaces</h5>
+          <ul class="list-unstyled">
+            <li><a href="/" style="color:#fff; text-decoration:none;">Inicio</a></li>
+            <li><a href="/catalogo" style="color:#fff; text-decoration:none;">Catálogo</a></li>
+            <li><a href="/contacto" style="color:#fff; text-decoration:none;">Contacto</a></li>
+            <li><a href="/carrito" style="color:#fff; text-decoration:none;">Carrito</a></li>
+            <li><a href="/checkout" style="color:#fff; text-decoration:none;">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5>Síguenos</h5>
+          <a href="https://facebook.com" target="_blank"><img src="/img/facebook.png" alt="Facebook" width="32" style="filter: grayscale(1) brightness(1.2);"></a>
+          <a href="https://instagram.com" target="_blank"><img src="/img/instagram.png" alt="Instagram" width="32" class="ms-2" style="filter: grayscale(1) brightness(1.2);"></a>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+  <p style="font-size:0.9rem;">&copy; 2025 <span style="color:#E91E63;">SportRyder Lencería</span>. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    // Validación visual Bootstrap 5
+    (() => {
+      'use strict';
+      const forms = document.querySelectorAll('#checkoutForm');
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+  </script>
+</body>
+</html>

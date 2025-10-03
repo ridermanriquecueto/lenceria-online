@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:replace="admin/admin-layout :: head(~{::title})">
+        <title>Gestión de Pedidos - SportRyder</title>
+    </div>
+</head>
+<body>
+    <div th:replace="admin/admin-layout :: navbar"></div>
+    
+    <div class="container mt-5 mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">Gestión de Pedidos</h2>
+        </div>
+        <div th:if="${#lists.isEmpty(pedidos)}" class="alert alert-info">No hay pedidos registrados.</div>
+        <div th:if="${!#lists.isEmpty(pedidos)}">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Email</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="pedido : ${pedidos}">
+                        <td th:text="${pedido.id}">1</td>
+                        <td th:text="${pedido.nombreCliente}">Cliente</td>
+                        <td th:text="${pedido.email}">cliente@email.com</td>
+                        <td th:text="${#numbers.formatCurrency(pedido.total)}">$0.00</td>
+                        <td>
+                          <span th:classappend="'badge rounded-pill ' +
+                            (${pedido.estado} == 'PENDIENTE' ? 'bg-warning text-dark' :
+                             ${pedido.estado} == 'ENVIADO' ? 'bg-info text-dark' :
+                             ${pedido.estado} == 'ENTREGADO' ? 'bg-success' :
+                             'bg-secondary')"
+                            th:text="${pedido.estado}">PENDIENTE</span>
+                        </td>
+                        <td>
+                            <a th:href="@{'/admin/pedidos/' + ${pedido.id}}" class="btn btn-sm btn-primary">Ver Detalle</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
