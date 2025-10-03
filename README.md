@@ -1,3 +1,34 @@
+## ¿Cómo compilar y correr el proyecto?
+
+1. Asegúrate de tener instalado:
+	- Java 17 o superior
+	- Maven
+	- MySQL
+
+2. Configura la base de datos MySQL:
+	- Crea una base de datos llamada `lenceria` (o el nombre que prefieras).
+	- Edita el archivo `src/main/resources/application.properties` con tus credenciales de MySQL:
+
+	  ```properties
+	  spring.datasource.url=jdbc:mysql://localhost:3306/lenceria
+	  spring.datasource.username=TU_USUARIO
+	  spring.datasource.password=TU_PASSWORD
+	  ```
+
+3. Compila y ejecuta el proyecto:
+
+	```bash
+	./mvnw spring-boot:run
+	```
+	o en Windows:
+	```bash
+	mvnw.cmd spring-boot:run
+	```
+
+4. Accede a la app en tu navegador:
+	- Cliente: [http://localhost:8080](http://localhost:8080)
+	- Admin: [http://localhost:8080/admin/login](http://localhost:8080/admin/login)
+
 # SportRyder Lencería
 
 SportRyder Lencería es una tienda online moderna y profesional para la venta de lencería, desarrollada con Java Spring Boot, Thymeleaf y Bootstrap 5. El proyecto está pensado para brindar una experiencia de compra intuitiva, visualmente atractiva y robusta tanto para clientes como para administradores.
@@ -32,6 +63,23 @@ SportRyder Lencería es una tienda online moderna y profesional para la venta de
 
 ## Objetivo
 Brindar una plataforma de e-commerce de lencería robusta, moderna y fácil de usar, adaptable a cualquier negocio de indumentaria.
+
+## ¿Cómo clonar este repositorio?
+
+1. Abre una terminal y navega a la carpeta donde quieras descargar el proyecto.
+2. Ejecuta:
+
+	```bash
+	git clone https://github.com/ridermanriquecueto/lenceria-online.git
+	```
+
+3. Ingresa a la carpeta del proyecto:
+
+	```bash
+	cd lenceria-online
+	```
+
+4. ¡Listo! Ya puedes abrirlo en tu IDE favorito y comenzar a trabajar.
 
 ---
 
