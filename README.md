@@ -11,8 +11,9 @@
 
 	  ```properties
 	  spring.datasource.url=jdbc:mysql://localhost:3306/lenceria
-	  spring.datasource.username=TU_USUARIO
-	  spring.datasource.password=TU_PASSWORD
+	  spring.datasource.username=root
+	  spring.datasource.password=root
+	  
 	  ```
 
 3. Compila y ejecuta el proyecto:
